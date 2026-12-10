@@ -1,0 +1,137 @@
+# ============================================================
+# Multilingual file for the Drupal TOS 7 Docker application.
+# File name MUST be: drupal.lang
+# 26 languages per guide 8.5.1. Sections not translated are filled
+# with the English text (allowed by guide 9.2 / 8.5.3).
+# __PUBLISHER__ is replaced by tos_pipeline.py at build time.
+# ============================================================
+
+[zh-cn]
+name = "Drupal"
+auth = "__PUBLISHER__"
+descript = "Drupal 是在您的 TerraMaster NAS 单个容器中运行的内容管理系统，基于官方 drupal Docker Hub 容器镜像（带 Apache，GPL-2.0-or-later）打包。在安装程序中选择 SQLite（保留默认数据库文件）则无需外部数据库。站点设置、上传文件和 SQLite 数据库保存在应用数据文件夹中。没有默认密码：安装后请立即打开应用并运行安装程序创建管理员，因为先访问的人可能抢先完成设置。SQLite 适合小型站点，且无法通过此包添加额外模块或主题。未加密的 HTTP：仅在可信局域网中使用，切勿暴露到互联网。首次下载约 217 MB。"
+
+[zh-hk]
+name = "Drupal"
+auth = "__PUBLISHER__"
+descript = "Drupal 是在您的 TerraMaster NAS 單個容器中運行的內容管理系統，基於官方 drupal Docker Hub 容器映像（帶 Apache，GPL-2.0-or-later）打包。在安裝程式中選擇 SQLite（保留預設資料庫檔案）則無需外部資料庫。站點設定、上傳檔案和 SQLite 資料庫儲存在應用程式資料夾中。沒有預設密碼：安裝後請立即開啟應用程式並運行安裝程式建立管理員，因為先存取的人可能搶先完成設定。SQLite 適合小型站點，且無法透過此包新增額外模組或主題。未加密的 HTTP：僅在可信區域網路中使用，切勿暴露到網際網路。首次下載約 217 MB。"
+
+[en-us]
+name = "Drupal"
+auth = "__PUBLISHER__"
+descript = "Drupal is a content management system in a single container on your TerraMaster NAS, packaged from the official drupal Docker Hub container image with Apache (GPL-2.0-or-later). No external database is needed if you choose SQLite in the installer (keep its default database file). Site settings, uploaded files and the SQLite database are stored in the app data folder. There is no default password: open the app immediately after installing and run the installer to create the administrator, because anyone who reaches it first could claim the setup. SQLite suits small sites, and extra modules or themes cannot be added through this package. Unencrypted HTTP: trusted LAN only, never expose it to the internet. First download about 217 MB."
+
+[ko-kr]
+name = "Drupal"
+auth = "__PUBLISHER__"
+descript = "Drupal은 TerraMaster NAS의 단일 컨테이너에서 실행되는 콘텐츠 관리 시스템으로, Apache를 포함한 공식 drupal Docker Hub 컨테이너 이미지로 패키징되었습니다(GPL-2.0-or-later). 설치 프로그램에서 SQLite를 선택하면(기본 데이터베이스 파일 유지) 외부 데이터베이스가 필요 없습니다. 사이트 설정, 업로드된 파일, SQLite 데이터베이스는 앱 데이터 폴더에 저장됩니다. 기본 비밀번호는 없습니다. 먼저 접근한 사람이 설정을 차지할 수 있으므로 설치 직후 앱을 열어 설치 프로그램을 실행해 관리자를 만드세요. SQLite는 소규모 사이트에 적합하며, 이 패키지로는 추가 모듈이나 테마를 넣을 수 없습니다. 암호화되지 않은 HTTP이므로 신뢰할 수 있는 LAN에서만 사용하고 인터넷에 노출하지 마세요. 첫 다운로드는 약 217 MB입니다."
+
+[ja-jp]
+name = "Drupal"
+auth = "__PUBLISHER__"
+descript = "Drupal は TerraMaster NAS 上の単一コンテナで動くコンテンツ管理システムで、Apache 同梱の公式 drupal Docker Hub コンテナイメージからパッケージングされています（GPL-2.0-or-later）。インストーラで SQLite を選び、既定のデータベースファイルのままにすれば外部データベースは不要です。サイト設定、アップロードファイル、SQLite データベースはアプリデータフォルダに保存されます。既定パスワードはありません。先にアクセスした人がセットアップを奪えるため、インストール直後にアプリを開いてインストーラを実行し管理者を作成してください。SQLite は小規模サイト向けで、このパッケージでは追加のモジュールやテーマは入れられません。平文 HTTP のため信頼できる LAN のみで使い、インターネットに公開しないでください。初回ダウンロードは約 217 MB です。"
+
+[de-de]
+name = "Drupal"
+auth = "__PUBLISHER__"
+descript = "Drupal ist ein Content-Management-System in einem einzigen Container auf Ihrem TerraMaster NAS, gepackt aus dem offiziellen drupal Docker-Hub-Container-Image mit Apache (GPL-2.0-or-later). Keine externe Datenbank ist nötig, wenn Sie im Installer SQLite wählen (Standard-Datenbankdatei behalten). Website-Einstellungen, hochgeladene Dateien und die SQLite-Datenbank werden im App-Datenordner gespeichert. Es gibt kein Standardpasswort: Öffnen Sie die App sofort nach der Installation und führen Sie den Installer aus, um den Administrator zu erstellen, denn wer sie zuerst erreicht, könnte die Einrichtung übernehmen. SQLite eignet sich für kleine Websites, und zusätzliche Module oder Themes können über dieses Paket nicht hinzugefügt werden. Unverschlüsseltes HTTP: nur in einem vertrauenswürdigen LAN verwenden und niemals dem Internet aussetzen. Erster Download etwa 217 MB."
+
+[fr-fr]
+name = "Drupal"
+auth = "__PUBLISHER__"
+descript = "Drupal est un système de gestion de contenu dans un seul conteneur sur votre NAS TerraMaster, empaqueté à partir de l'image de conteneur officielle drupal de Docker Hub avec Apache (GPL-2.0-or-later). Aucune base externe n'est requise si vous choisissez SQLite dans l'installateur (conservez son fichier de base par défaut). Les réglages du site, les fichiers téléversés et la base SQLite sont stockés dans le dossier de données de l'application. Il n'y a pas de mot de passe par défaut : ouvrez l'application immédiatement après l'installation et lancez l'installateur pour créer l'administrateur, car quiconque y accède en premier pourrait s'approprier la configuration. SQLite convient aux petits sites, et aucun module ou thème supplémentaire ne peut être ajouté via ce paquet. HTTP non chiffré : LAN de confiance uniquement, ne jamais l'exposer à internet. Premier téléchargement environ 217 Mo."
+
+[it-it]
+name = "Drupal"
+auth = "__PUBLISHER__"
+descript = "Drupal è un sistema di gestione dei contenuti in un singolo container sul tuo NAS TerraMaster, pacchettizzato dall'immagine container ufficiale drupal di Docker Hub con Apache (GPL-2.0-or-later). Non serve un database esterno se scegli SQLite nell'installer (mantieni il file di database predefinito). Impostazioni del sito, file caricati e database SQLite sono salvati nella cartella dati dell'app. Non c'è una password predefinita: apri l'app subito dopo l'installazione ed esegui l'installer per creare l'amministratore, perché chi la raggiunge per primo potrebbe appropriarsi della configurazione. SQLite è adatto a siti piccoli e con questo pacchetto non si possono aggiungere moduli o temi extra. HTTP non cifrato: solo LAN fidata, non esporlo mai a internet. Primo download circa 217 MB."
+
+[es-es]
+name = "Drupal"
+auth = "__PUBLISHER__"
+descript = "Drupal es un sistema de gestión de contenidos en un único contenedor en su NAS TerraMaster, empaquetado desde la imagen de contenedor oficial drupal de Docker Hub con Apache (GPL-2.0-or-later). No se necesita una base de datos externa si elige SQLite en el instalador (mantenga su archivo de base de datos predeterminado). Los ajustes del sitio, los archivos subidos y la base de datos SQLite se guardan en la carpeta de datos de la aplicación. No hay contraseña predeterminada: abra la aplicación inmediatamente después de instalarla y ejecute el instalador para crear el administrador, porque quien llegue primero podría apropiarse de la configuración. SQLite es adecuado para sitios pequeños y con este paquete no se pueden añadir módulos ni temas extra. HTTP sin cifrar: solo LAN de confianza, nunca lo exponga a internet. Primera descarga de unos 217 MB."
+
+[hu-hu]
+name = "Drupal"
+auth = "__PUBLISHER__"
+descript = "A Drupal tartalomkezelő rendszer egyetlen konténerben a TerraMaster NAS-án, a hivatalos drupal Docker Hub konténerképből csomagolva Apache-csal (GPL-2.0-or-later). Külső adatbázis nem szükséges, ha a telepítőben az SQLite-ot választja (tartsa meg az alapértelmezett adatbázisfájlt). A webhely beállításai, a feltöltött fájlok és az SQLite adatbázis az alkalmazás adatkönyvtárában tárolódnak. Nincs alapértelmezett jelszó: telepítés után azonnal nyissa meg az alkalmazást, és futtassa a telepítőt a rendszergazda létrehozásához, mert aki először éri el, átveheti a beállítást. Az SQLite kis webhelyekre alkalmas, és ezzel a csomaggal nem adhatók hozzá extra modulok vagy témák. Titkosítatlan HTTP: csak megbízható LAN-on használja, és soha ne tegye ki az internetnek. Első letöltés kb. 217 MB."
+
+[pl-pl]
+name = "Drupal"
+auth = "__PUBLISHER__"
+descript = "Drupal to system zarządzania treścią w jednym kontenerze na Twoim NAS TerraMaster, spakowany z oficjalnego obrazu kontenera drupal z Docker Hub z Apache (GPL-2.0-or-later). Zewnętrzna baza danych nie jest potrzebna, jeśli w instalatorze wybierzesz SQLite (zachowaj domyślny plik bazy danych). Ustawienia witryny, przesłane pliki i baza SQLite są przechowywane w folderze danych aplikacji. Nie ma domyślnego hasła: otwórz aplikację od razu po instalacji i uruchom instalator, aby utworzyć administratora, ponieważ kto dotrze do niej pierwszy, może przejąć konfigurację. SQLite nadaje się do małych witryn, a za pomocą tego pakietu nie można dodać dodatkowych modułów ani motywów. Nieszyfrowane HTTP: tylko zaufana sieć LAN, nigdy nie wystawiaj na internet. Pierwsze pobranie ok. 217 MB."
+
+[tr-tr]
+name = "Drupal"
+auth = "__PUBLISHER__"
+descript = "Drupal, TerraMaster NAS'ınızda tek bir kapsayıcıda çalışan bir içerik yönetim sistemidir ve Apache içeren resmi drupal Docker Hub kapsayıcı görüntüsünden paketlenmiştir (GPL-2.0-or-later). Kurulumda SQLite seçerseniz (varsayılan veritabanı dosyasını koruyun) harici veritabanı gerekmez. Site ayarları, yüklenen dosyalar ve SQLite veritabanı uygulama veri klasöründe saklanır. Varsayılan parola yoktur: kurulumdan hemen sonra uygulamayı açıp yöneticiyi oluşturmak için kurulumu çalıştırın, çünkü önce ulaşan kişi kurulumu sahiplenebilir. SQLite küçük siteler için uygundur ve bu paketle ek modül veya tema eklenemez. Şifresiz HTTP: yalnızca güvenilir LAN'da kullanın, asla internete açmayın. İlk indirme yaklaşık 217 MB."
+
+[ru-ru]
+name = "Drupal"
+auth = "__PUBLISHER__"
+descript = "Drupal — система управления контентом в одном контейнере на вашем NAS TerraMaster, упакованная из официального образа контейнера drupal с Docker Hub с Apache (GPL-2.0-or-later). Внешняя база данных не нужна, если в установщике выбрать SQLite (оставьте файл базы данных по умолчанию). Настройки сайта, загруженные файлы и база SQLite хранятся в папке данных приложения. Пароля по умолчанию нет: откройте приложение сразу после установки и запустите установщик, чтобы создать администратора, потому что тот, кто получит доступ первым, может перехватить настройку. SQLite подходит для небольших сайтов, а дополнительные модули или темы через этот пакет добавить нельзя. Нешифрованный HTTP: только доверенная LAN, никогда не публикуйте в интернет. Первая загрузка около 217 МБ."
+
+[pt-pt]
+name = "Drupal"
+auth = "__PUBLISHER__"
+descript = "O Drupal é um sistema de gestão de conteúdos num único contentor no seu NAS TerraMaster, empacotado a partir da imagem de contentor oficial drupal do Docker Hub com Apache (GPL-2.0-or-later). Não é necessária uma base de dados externa se escolher SQLite no instalador (mantenha o ficheiro de base de dados predefinido). As definições do site, os ficheiros carregados e a base de dados SQLite são guardados na pasta de dados da aplicação. Não há palavra-passe predefinida: abra a aplicação imediatamente após a instalação e execute o instalador para criar o administrador, porque quem lá chegar primeiro pode ficar com a configuração. O SQLite é adequado para sites pequenos e não é possível adicionar módulos ou temas extra através deste pacote. HTTP não cifrado: apenas LAN de confiança, nunca o exponha à internet. Primeiro descarregamento cerca de 217 MB."
+
+[cs-cz]
+name = "Drupal"
+auth = "__PUBLISHER__"
+descript = "Drupal je systém pro správu obsahu v jednom kontejneru na vašem NAS TerraMaster, zabalený z oficiálního kontejnerového obrazu drupal z Docker Hub s Apache (GPL-2.0-or-later). Externí databáze není potřeba, pokud v instalátoru zvolíte SQLite (ponechte výchozí soubor databáze). Nastavení webu, nahrané soubory a databáze SQLite jsou uloženy ve složce dat aplikace. Výchozí heslo neexistuje: aplikaci otevřete ihned po instalaci a spusťte instalátor pro vytvoření správce, protože kdo se k ní dostane první, může převzít nastavení. SQLite se hodí pro malé weby a přes tento balíček nelze přidat další moduly ani motivy. Nešifrované HTTP: pouze důvěryhodná LAN, nikdy nevystavujte internetu. První stažení asi 217 MB."
+
+[da-dk]
+name = "Drupal"
+auth = "__PUBLISHER__"
+descript = "Drupal er et indholdsstyringssystem i en enkelt container på din TerraMaster NAS, pakket fra det officielle drupal Docker Hub-containerimage med Apache (GPL-2.0-or-later). Ingen ekstern database er nødvendig, hvis du vælger SQLite i installationsprogrammet (behold standarddatabasefilen). Webstedsindstillinger, uploadede filer og SQLite-databasen gemmes i appens datamappe. Der er ingen standardadgangskode: Åbn appen straks efter installationen, og kør installationsprogrammet for at oprette administratoren, for den, der når den først, kan overtage opsætningen. SQLite egner sig til små websteder, og ekstra moduler eller temaer kan ikke tilføjes via denne pakke. Ukrypteret HTTP: kun på et betroet LAN, udstil den aldrig på internettet. Første download ca. 217 MB."
+
+[nl-nl]
+name = "Drupal"
+auth = "__PUBLISHER__"
+descript = "Drupal is een contentmanagementsysteem in één container op uw TerraMaster NAS, verpakt vanuit de officiële drupal Docker Hub-containerimage met Apache (GPL-2.0-or-later). Er is geen externe database nodig als u in het installatieprogramma SQLite kiest (behoud het standaarddatabasebestand). Site-instellingen, geüploade bestanden en de SQLite-database worden opgeslagen in de gegevensmap van de app. Er is geen standaardwachtwoord: open de app direct na installatie en voer het installatieprogramma uit om de beheerder te maken, want wie er als eerste bij kan, kan de installatie overnemen. SQLite is geschikt voor kleine sites en extra modules of thema's kunnen via dit pakket niet worden toegevoegd. Ongecodeerde HTTP: alleen vertrouwd LAN, stel nooit bloot aan internet. Eerste download ongeveer 217 MB."
+
+[nb-no]
+name = "Drupal"
+auth = "__PUBLISHER__"
+descript = "Drupal er et innholdsstyringssystem i én container på TerraMaster NAS-en din, pakket fra det offisielle drupal Docker Hub-containerbildet med Apache (GPL-2.0-or-later). Ingen ekstern database er nødvendig hvis du velger SQLite i installasjonsprogrammet (behold standard databasefil). Nettstedinnstillinger, opplastede filer og SQLite-databasen lagres i appens datamappe. Det finnes ikke noe standardpassord: Åpne appen umiddelbart etter installasjon og kjør installasjonsprogrammet for å opprette administratoren, for den som når den først kan overta oppsettet. SQLite passer for små nettsteder, og ekstra moduler eller temaer kan ikke legges til via denne pakken. Ukryptert HTTP: kun på et pålitelig LAN, eksponer den aldri for internett. Første nedlasting ca. 217 MB."
+
+[sv-se]
+name = "Drupal"
+auth = "__PUBLISHER__"
+descript = "Drupal är ett innehållshanteringssystem i en enda container på din TerraMaster NAS, paketerat från den officiella drupal Docker Hub-containerbilden med Apache (GPL-2.0-or-later). Ingen extern databas behövs om du väljer SQLite i installationsprogrammet (behåll standarddatabasfilen). Webbplatsinställningar, uppladdade filer och SQLite-databasen lagras i appens datamapp. Det finns inget standardlösenord: Öppna appen direkt efter installationen och kör installationsprogrammet för att skapa administratören, för den som når den först kan ta över installationen. SQLite passar små webbplatser, och extra moduler eller teman kan inte läggas till via detta paket. Okrypterad HTTP: endast på ett betrott LAN, exponera den aldrig mot internet. Första nedladdning ca 217 MB."
+
+[el-gr]
+name = "Drupal"
+auth = "__PUBLISHER__"
+descript = "Το Drupal είναι ένα σύστημα διαχείρισης περιεχομένου σε ένα μόνο κοντέινερ στο TerraMaster NAS σας, συσκευασμένο από την επίσημη εικόνα κοντέινερ drupal του Docker Hub με Apache (GPL-2.0-or-later). Δεν χρειάζεται εξωτερική βάση δεδομένων αν επιλέξετε SQLite στο πρόγραμμα εγκατάστασης (κρατήστε το προεπιλεγμένο αρχείο βάσης δεδομένων). Οι ρυθμίσεις του ιστότοπου, τα ανεβασμένα αρχεία και η βάση SQLite αποθηκεύονται στον φάκελο δεδομένων της εφαρμογής. Δεν υπάρχει προεπιλεγμένος κωδικός: ανοίξτε την εφαρμογή αμέσως μετά την εγκατάσταση και εκτελέστε το πρόγραμμα εγκατάστασης για να δημιουργήσετε τον διαχειριστή, γιατί όποιος φτάσει πρώτος μπορεί να αναλάβει τη ρύθμιση. Το SQLite ταιριάζει σε μικρούς ιστότοπους και δεν μπορούν να προστεθούν επιπλέον μονάδες ή θέματα μέσω αυτού του πακέτου. Μη κρυπτογραφημένο HTTP: μόνο σε αξιόπιστο LAN, ποτέ μην το εκθέσετε στο διαδίκτυο. Πρώτη λήψη περίπου 217 MB."
+
+[ro-ro]
+name = "Drupal"
+auth = "__PUBLISHER__"
+descript = "Drupal este un sistem de gestionare a conținutului într-un singur container pe NAS-ul dvs. TerraMaster, împachetat din imaginea oficială de container drupal de pe Docker Hub cu Apache (GPL-2.0-or-later). Nu este necesară o bază de date externă dacă alegeți SQLite în programul de instalare (păstrați fișierul implicit al bazei de date). Setările site-ului, fișierele încărcate și baza de date SQLite sunt stocate în folderul de date al aplicației. Nu există o parolă implicită: deschideți aplicația imediat după instalare și rulați programul de instalare pentru a crea administratorul, deoarece cine ajunge primul poate prelua configurarea. SQLite este potrivit pentru site-uri mici, iar module sau teme suplimentare nu pot fi adăugate prin acest pachet. HTTP necriptat: doar LAN de încredere, nu îl expuneți niciodată la internet. Prima descărcare aproximativ 217 MB."
+
+[th-th]
+name = "Drupal"
+auth = "__PUBLISHER__"
+descript = "Drupal เป็นระบบจัดการเนื้อหาในคอนเทนเนอร์เดียวบน TerraMaster NAS ของคุณ บรรจุจากอิมเมจคอนเทนเนอร์ drupal อย่างเป็นทางการบน Docker Hub พร้อม Apache (GPL-2.0-or-later) ไม่จำเป็นต้องใช้ฐานข้อมูลภายนอกหากเลือก SQLite ในตัวติดตั้ง (เก็บไฟล์ฐานข้อมูลเริ่มต้นไว้) การตั้งค่าไซต์ ไฟล์ที่อัปโหลด และฐานข้อมูล SQLite จะถูกเก็บในโฟลเดอร์ข้อมูลของแอป ไม่มีรหัสผ่านเริ่มต้น: เปิดแอปทันทีหลังติดตั้งและเรียกใช้ตัวติดตั้งเพื่อสร้างผู้ดูแล เพราะใครเข้าถึงก่อนอาจแย่งการตั้งค่าไปได้ SQLite เหมาะกับไซต์ขนาดเล็ก และไม่สามารถเพิ่มโมดูลหรือธีมเพิ่มเติมผ่านแพ็กเกจนี้ได้ HTTP ไม่เข้ารหัส: ใช้เฉพาะ LAN ที่เชื่อถือได้ อย่าเปิดสู่อินเทอร์เน็ตเด็ดขาด ดาวน์โหลดครั้งแรกประมาณ 217 MB"
+
+[vi-vn]
+name = "Drupal"
+auth = "__PUBLISHER__"
+descript = "Drupal là hệ thống quản lý nội dung trong một container duy nhất trên NAS TerraMaster của bạn, được đóng gói từ image container drupal chính thức trên Docker Hub kèm Apache (GPL-2.0-or-later). Không cần cơ sở dữ liệu bên ngoài nếu bạn chọn SQLite trong trình cài đặt (giữ tệp cơ sở dữ liệu mặc định). Cài đặt trang, tệp đã tải lên và cơ sở dữ liệu SQLite được lưu trong thư mục dữ liệu của ứng dụng. Không có mật khẩu mặc định: hãy mở ứng dụng ngay sau khi cài đặt và chạy trình cài đặt để tạo quản trị viên, vì ai truy cập trước có thể chiếm quyền thiết lập. SQLite phù hợp với trang nhỏ và không thể thêm mô-đun hoặc giao diện bổ sung qua gói này. HTTP không mã hóa: chỉ dùng trên LAN tin cậy, không bao giờ phơi ra internet. Tải xuống đầu tiên khoảng 217 MB."
+
+[id-id]
+name = "Drupal"
+auth = "__PUBLISHER__"
+descript = "Drupal adalah sistem manajemen konten dalam satu kontainer di NAS TerraMaster Anda, dikemas dari image kontainer drupal resmi di Docker Hub dengan Apache (GPL-2.0-or-later). Database eksternal tidak diperlukan jika Anda memilih SQLite di penginstal (pertahankan file database bawaannya). Pengaturan situs, file yang diunggah, dan database SQLite disimpan di folder data aplikasi. Tidak ada kata sandi bawaan: buka aplikasi segera setelah pemasangan dan jalankan penginstal untuk membuat administrator, karena siapa pun yang mencapainya lebih dulu dapat mengambil alih penyiapan. SQLite cocok untuk situs kecil, dan modul atau tema tambahan tidak dapat ditambahkan melalui paket ini. HTTP tanpa enkripsi: hanya LAN tepercaya, jangan pernah mengeksposnya ke internet. Unduhan pertama sekitar 217 MB."
+
+[ar-sa]
+name = "Drupal"
+auth = "__PUBLISHER__"
+descript = "Drupal هو نظام إدارة محتوى في حاوية واحدة على جهاز TerraMaster NAS الخاص بك، مُحزَّم من صورة حاوية drupal الرسمية على Docker Hub مع Apache (GPL-2.0-or-later). لا حاجة إلى قاعدة بيانات خارجية إذا اخترت SQLite في المثبّت (احتفظ بملف قاعدة البيانات الافتراضي). تُحفظ إعدادات الموقع والملفات المرفوعة وقاعدة بيانات SQLite في مجلد بيانات التطبيق. لا توجد كلمة مرور افتراضية: افتح التطبيق فورًا بعد التثبيت وشغّل المثبّت لإنشاء المسؤول، لأن من يصل إليه أولًا قد يستولي على الإعداد. يناسب SQLite المواقع الصغيرة، ولا يمكن إضافة وحدات أو سمات إضافية عبر هذه الحزمة. HTTP غير مشفّر: شبكة LAN موثوقة فقط، ولا تعرّضه للإنترنت أبدًا. التنزيل الأول نحو 217 MB."
+
+[he-il]
+name = "Drupal"
+auth = "__PUBLISHER__"
+descript = "Drupal היא מערכת ניהול תוכן במכולה אחת ב-NAS של TerraMaster שלכם, ארוזה מתמונת המכולה הרשמית drupal ב-Docker Hub עם Apache (GPL-2.0-or-later). אין צורך במסד נתונים חיצוני אם בוחרים SQLite במתקין (השאירו את קובץ מסד הנתונים המוגדר כברירת מחדל). הגדרות האתר, הקבצים שהועלו ומסד הנתונים SQLite נשמרים בתיקיית הנתונים של האפליקציה. אין סיסמת ברירת מחדל: פתחו את האפליקציה מיד לאחר ההתקנה והפעילו את המתקין כדי ליצור את המנהל, כי מי שמגיע אליה ראשון עלול להשתלט על ההתקנה. SQLite מתאים לאתרים קטנים, ולא ניתן להוסיף מודולים או ערכות נושא נוספים דרך חבילה זו. HTTP לא מוצפן: רק ברשת LAN מהימנה, לעולם אל תחשפו לאינטרנט. הורדה ראשונה כ-217 MB."

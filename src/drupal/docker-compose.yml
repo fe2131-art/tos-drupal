@@ -1,0 +1,88 @@
+version: "3.8"
+
+services:
+  __APP_ID__:
+    # Official Drupal image (drupal on Docker Hub,
+    # a Docker Official Image), Apache variant,
+    # version-pinned to the 11.4.0-apache tag for
+    # amd64 and arm64 (verified from the registry
+    # index), not latest. Apache + PHP + Drupal run
+    # in one container; choosing SQLite in the web
+    # installer (keeping its default database file)
+    # needs no external database (verified live).
+    image: drupal:11.4.0-apache
+    container_name: __APP_ID__
+    restart: unless-stopped
+    volumes:
+      # The TOS data folder holds sites-default/:
+      # the settings.php the installer writes, the
+      # uploaded files (files/) and the SQLite
+      # database file the installer creates under
+      # files/ by default. An empty folder is safe:
+      # the entrypoint wrapper seeds the two default
+      # files (default.settings.php and
+      # default.services.yml) from the scaffold
+      # copies inside the image, then first start
+      # serves the Drupal installer (verified live).
+      # Back the whole folder up with the rest of
+      # the NAS data and keep it private:
+      # settings.php holds the site hash salt.
+      - /Volume1/DockerAppData/__APP_ID__/data/sites-default:/opt/drupal/web/sites/default
+    # Web interface only (80 inside the container,
+    # Apache's port in the official image).
+    ports:
+      - "18202:80"
+    environment:
+      - TZ=${TZ:-Asia/Shanghai}
+    # No credential is packaged and no account is
+    # pre-created. On first start Drupal has no
+    # configuration yet, so whoever opens the app
+    # first runs the installer and creates the
+    # administrator: open the app and complete the
+    # installer immediately after installing, and
+    # choose SQLite keeping the default database
+    # file (see the .lang, disclosed in all 26
+    # languages). SQLite suits small sites; extra
+    # modules and themes cannot be added through
+    # this package, and mail sending is not
+    # configured. The entrypoint wrapper creates
+    # the files subfolder, seeds the default
+    # settings/services files from the image's
+    # scaffold copies when missing, hands the
+    # folders to www-data (the user Apache/PHP
+    # runs as), then execs the image entrypoint.
+    # It serves plain HTTP, so use it only on a
+    # trusted LAN and never expose it to the
+    # internet (see the .lang).
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        set -e
+        mkdir -p /opt/drupal/web/sites/default/files
+        if [ ! -f /opt/drupal/web/sites/default/default.settings.php ]; then
+          cp /opt/drupal/web/core/assets/scaffold/files/default.settings.php /opt/drupal/web/sites/default/default.settings.php
+        fi
+        if [ ! -f /opt/drupal/web/sites/default/default.services.yml ]; then
+          cp /opt/drupal/web/core/assets/scaffold/files/default.services.yml /opt/drupal/web/sites/default/default.services.yml
+        fi
+        chown www-data:www-data /opt/drupal/web/sites/default /opt/drupal/web/sites/default/files /opt/drupal/web/sites/default/default.settings.php /opt/drupal/web/sites/default/default.services.yml 2>/dev/null || true
+        exec docker-php-entrypoint apache2-foreground
+    healthcheck:
+      # HTTP probe of / with PHP (present in the
+      # image): / answers 200 both before
+      # installation (the installer) and after (the
+      # site front page). Proxy variables are unset
+      # first so the probe always goes directly to
+      # loopback. Verified live: exit 0 against the
+      # running server, exit 1 against a wrong port.
+      test: ["CMD-SHELL", "unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY; php -r 'exit(@file_get_contents(\"http://127.0.0.1/\") === false ? 1 : 0);'"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+x-app-meta:
+  web:
+    port: 18202
+    protocol: http
