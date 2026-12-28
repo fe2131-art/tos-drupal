@@ -12,28 +12,30 @@ services:
     # needs no external database (verified live).
     image: drupal:11.4.0-apache
     container_name: __APP_ID__
+    user: "33:33"
     restart: unless-stopped
+    # The TOS data folder holds sites-default/:
+    # the settings.php the installer writes, the
+    # uploaded files (files/) and the SQLite
+    # database file the installer creates under
+    # files/ by default. An empty folder is safe:
+    # the entrypoint wrapper seeds the two default
+    # files (default.settings.php and
+    # default.services.yml) from the scaffold
+    # copies inside the image, then first start
+    # serves the Drupal installer (verified live).
+    # Back the whole folder up with the rest of
+    # the NAS data and keep it private:
+    # settings.php holds the site hash salt.
     volumes:
-      # The TOS data folder holds sites-default/:
-      # the settings.php the installer writes, the
-      # uploaded files (files/) and the SQLite
-      # database file the installer creates under
-      # files/ by default. An empty folder is safe:
-      # the entrypoint wrapper seeds the two default
-      # files (default.settings.php and
-      # default.services.yml) from the scaffold
-      # copies inside the image, then first start
-      # serves the Drupal installer (verified live).
-      # Back the whole folder up with the rest of
-      # the NAS data and keep it private:
-      # settings.php holds the site hash salt.
       - /Volume1/DockerAppData/__APP_ID__/data/sites-default:/opt/drupal/web/sites/default
-    # Web interface only (80 inside the container,
+    # Web interface only (8080 inside the container,
     # Apache's port in the official image).
     ports:
-      - "18202:80"
+      - "18202:8080"
     environment:
       - TZ=${TZ:-Asia/Shanghai}
+      - APACHE_ENVVARS=/tmp/apache2/envvars
     # No credential is packaged and no account is
     # pre-created. On first start Drupal has no
     # configuration yet, so whoever opens the app
@@ -67,7 +69,23 @@ services:
           cp /opt/drupal/web/core/assets/scaffold/files/default.services.yml /opt/drupal/web/sites/default/default.services.yml
         fi
         chown www-data:www-data /opt/drupal/web/sites/default /opt/drupal/web/sites/default/files /opt/drupal/web/sites/default/default.settings.php /opt/drupal/web/sites/default/default.services.yml 2>/dev/null || true
-        exec docker-php-entrypoint apache2-foreground
+        rm -rf /tmp/apache2
+        cp -r /etc/apache2 /tmp/apache2
+        printf 'Listen 8080\n' > /tmp/apache2/ports.conf
+        mkdir -p /tmp/apache2/run /tmp/apache2/lock /tmp/apache2/log
+        sed -i 's|<VirtualHost \*:80>|<VirtualHost *:8080>|' /tmp/apache2/sites-enabled/000-default.conf
+        cat > /tmp/apache2/envvars <<'EOF'
+        export APACHE_RUN_USER=www-data
+        export APACHE_RUN_GROUP=www-data
+        export APACHE_RUN_DIR=/tmp/apache2/run
+        export APACHE_LOCK_DIR=/tmp/apache2/lock
+        export APACHE_LOG_DIR=/tmp/apache2/log
+        export APACHE_PID_FILE=/tmp/apache2/run/apache2.pid
+        export LANG=C.UTF-8
+        EOF
+        . /tmp/apache2/envvars
+        apache2 -d /tmp/apache2 -f apache2.conf -t
+        exec docker-php-entrypoint apache2-foreground -d /tmp/apache2 -f apache2.conf
     healthcheck:
       # HTTP probe of / with PHP (present in the
       # image): / answers 200 both before
@@ -76,7 +94,7 @@ services:
       # first so the probe always goes directly to
       # loopback. Verified live: exit 0 against the
       # running server, exit 1 against a wrong port.
-      test: ["CMD-SHELL", "unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY; php -r 'exit(@file_get_contents(\"http://127.0.0.1/\") === false ? 1 : 0);'"]
+      test: ["CMD-SHELL", "unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY; php -r 'exit(@file_get_contents(\"http://127.0.0.1:8080/\") === false ? 1 : 0);'"]
       interval: 30s
       timeout: 10s
       retries: 3
